@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Premium portfolio for Badr Manafi, a Full Stack Developer specializing in desktop, web, and mobile solutions."
+    />
+    <meta
+      name="keywords"
+      content="Badr Manafi, Full Stack Developer, portfolio, web development, software engineer, desktop app, mobile app"
+    />
+    <meta name="author" content="Badr Manafi" />
+    <title>Badr Manafi | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --bg-soft: #12172a;
+        --card: rgba(255, 255, 255, 0.08);
+        --border: rgba(255, 255, 255, 0.14);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --blue: #3b82f6;
+        --emerald: #10b981;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(59, 130, 246, 0.18),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(16, 185, 129, 0.2),
+            transparent 20%
+          ),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 42%,
+            rgba(59, 130, 246, 0.16),
+            transparent 24rem
+          ),
+          linear-gradient(145deg, #070b14, #101827 65%, #07151a);
+        color: var(--text);
+        isolation: isolate;
+        z-index: 9999;
+        transition:
+          opacity 0.75s ease,
+          visibility 0.75s ease;
+      }
+      .loader::before,
+      .loader::after {
+        content: "";
+        position: absolute;
+        width: 32rem;
+        height: 32rem;
+        border: 1px solid rgba(96, 165, 250, 0.1);
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .loader::before {
+        transform: scale(0.72);
+        animation: splashOrbit 9s linear infinite;
+      }
+      .loader::after {
+        width: 42rem;
+        height: 42rem;
+        border-color: rgba(45, 212, 191, 0.07);
+        animation: splashOrbit 13s linear infinite reverse;
+      }
+      .loader-content {
+        display: grid;
+        justify-items: center;
+        width: min(20rem, calc(100% - 3rem));
+        text-align: center;
+        animation: splashReveal 0.8s ease both;
+      }
+      .loader-mark {
+        position: relative;
+        display: grid;
+        width: 5.5rem;
+        height: 5.5rem;
+        place-items: center;
+        border: 1px solid rgba(147, 197, 253, 0.65);
+        border-radius: 22px;
+        background: linear-gradient(145deg, #2563eb, #0f766e);
+        box-shadow:
+          0 0 0 10px rgba(59, 130, 246, 0.06),
+          0 20px 60px rgba(14, 165, 233, 0.28);
+        color: white;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        animation: splashPulse 2.2s ease-in-out infinite;
+      }
+      .loader-mark::after {
+        content: "";
+        position: absolute;
+        inset: -0.55rem;
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        border-radius: 28px;
+        animation: splashSpin 5s linear infinite;
+      }
+      .loader-name {
+        margin-top: 1.7rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .loader-kicker {
+        margin-top: 0.45rem;
+        color: #93c5fd;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .loader-progress {
+        width: 100%;
+        height: 3px;
+        margin-top: 2rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.18);
+      }
+      .loader-progress span {
+        display: block;
+        width: 45%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--blue), #2dd4bf);
+        box-shadow: 0 0 16px rgba(45, 212, 191, 0.75);
+        animation: splashProgress 1.45s ease-in-out infinite;
+      }
+      .loader-status {
+        margin-top: 0.8rem;
+        color: #64748b;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+      .loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      @keyframes splashReveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes splashPulse {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-5px) scale(1.03);
+        }
+      }
+      @keyframes splashSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes splashOrbit {
+        to {
+          transform: rotate(360deg) scale(1.02);
+        }
+      }
+      @keyframes splashProgress {
+        0% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(320%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader::before,
+        .loader::after,
+        .loader-mark,
+        .loader-mark::after,
+        .loader-progress span {
+          animation: none;
+        }
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0.8rem 0;
+        backdrop-filter: blur(22px);
+        background: rgba(11, 15, 25, 0.82);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-shrink: 0;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+      .brand::before {
+        content: "BM";
+        display: grid;
+        width: 2.2rem;
+        height: 2.2rem;
+        place-items: center;
+        border: 1px solid rgba(96, 165, 250, 0.55);
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.9),
+          rgba(16, 185, 129, 0.85)
+        );
+        color: white;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+      }
+      .brand span {
+        color: var(--blue);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        flex-wrap: wrap;
+        padding: 0.3rem;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+      .nav-links a {
+        position: relative;
+        padding: 0.5rem 0.7rem;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+        transition:
+          color 0.25s ease,
+          background 0.25s ease;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        right: 0.7rem;
+        bottom: 0.22rem;
+        left: 0.7rem;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--blue), var(--emerald));
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        background: rgba(59, 130, 246, 0.14);
+      }
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      .nav-links a:focus-visible,
+      .lang-btn:focus-visible {
+        outline: 2px solid #60a5fa;
+        outline-offset: 3px;
+      }
+
+      .lang-switcher {
+        display: flex;
+        gap: 0.15rem;
+        padding: 0.25rem;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 0.4rem 0.55rem;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 0.7rem;
+        font-weight: 600;
+        transition:
+          color 0.25s ease,
+          background 0.25s ease;
+      }
+      .lang-btn:hover,
+      .lang-btn.active {
+        color: white;
+        background: linear-gradient(135deg, var(--blue), #0ea5a4);
+      }
+
+      body[dir="rtl"] .nav-inner {
+        direction: rtl;
+      }
+      body[dir="rtl"] .hero-actions,
+      body[dir="rtl"] .contact-links {
+        flex-direction: row-reverse;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+        min-height: 92vh;
+        padding: 4.5rem 0 3rem;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.15);
+        color: #dbeafe;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 4vw, 4.25rem);
+        line-height: 1.05;
+        margin-bottom: 1rem;
+        font-weight: 800;
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, var(--blue), var(--emerald));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .typing {
+        min-height: 2.2rem;
+        font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+        color: #e2e8f0;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .typing .cursor {
+        color: var(--emerald);
+        animation: blink 0.8s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 700px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.6rem;
+      }
+      .btn {
+        padding: 0.9rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 600;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          background 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--blue), #2563eb);
+        color: white;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.25);
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-primary,
+      .btn-secondary {
+        will-change: transform, box-shadow;
+      }
+      .btn-primary:hover {
+        box-shadow: 0 18px 40px rgba(59, 130, 246, 0.28);
+      }
+      .btn-secondary:hover {
+        box-shadow: 0 12px 30px rgba(255, 255, 255, 0.12);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .stat-card {
+        padding: 1rem;
+        border-radius: 18px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+      .stat-number {
+        font-size: 1.4rem;
+        font-weight: 700;
+        display: block;
+        color: var(--text);
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .stat-card {
+        transform: translateY(14px);
+        opacity: 0;
+        transition:
+          transform 0.7s ease,
+          opacity 0.7s ease;
+      }
+      .stat-card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(16, 185, 129, 0.15);
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 420px;
+        display: grid;
+        place-items: center;
+      }
+      .orb {
+        position: absolute;
+        filter: blur(30px);
+        opacity: 0.75;
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+      .orb-1 {
+        width: 180px;
+        height: 180px;
+        background: rgba(59, 130, 246, 0.35);
+        top: 10%;
+        left: 10%;
+      }
+      .orb-2 {
+        width: 140px;
+        height: 140px;
+        background: rgba(16, 185, 129, 0.28);
+        bottom: 12%;
+        right: 10%;
+        animation-delay: 1.5s;
+      }
+      .orb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        box-shadow: 0 0 60px rgba(255, 255, 255, 0.12);
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      .hero-card {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 420px);
+        padding: 1.5rem;
+        border-radius: 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.06)
+        );
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(24px);
+        transform: translateY(24px);
+        opacity: 0;
+        transition:
+          transform 0.8s ease,
+          opacity 0.8s ease;
+      }
+      .hero-card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .hero-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.22);
+      }
+      .profile-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+      .profile-image {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        transition: transform 0.8s ease;
+      }
+      .profile-frame:hover .profile-image {
+        transform: scale(1.03);
+      }
+      .profile-image {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+      .profile-badge {
+        position: absolute;
+        bottom: 0.8rem;
+        right: 0.8rem;
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(11, 15, 25, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #e2e8f0;
+        font-size: 0.8rem;
+      }
+      .hero-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.7rem;
+      }
+      .hero-card .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1rem;
+      }
+      .pill {
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        font-size: 0.86rem;
+      }
+
+      .section {
+        padding: 5rem 0;
+      }
+      .section-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 2rem;
+      }
+      .section-heading h2 {
+        font-size: clamp(1.55rem, 2.4vw, 2rem);
+        font-weight: 700;
+      }
+      .section-heading p {
+        color: var(--muted);
+        max-width: 720px;
+      }
+      .glass-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.12),
+          rgba(255, 255, 255, 0.06)
+        );
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(20px);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1.3rem;
+      }
+      .about-card {
+        padding: 1.4rem;
+      }
+      .about-card p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .check-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        color: #e2e8f0;
+      }
+      .check-list li {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .check-list li::before {
+        content: "•";
+        color: var(--emerald);
+        font-size: 1.2rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .skill-card {
+        padding: 1.25rem;
+      }
+      .skill-card h3 {
+        margin-bottom: 0.8rem;
+        color: #eff6ff;
+      }
+      .skill-card ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .skill-card li {
+        list-style: none;
+        padding: 0.45rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #dbeafe;
+        font-size: 0.92rem;
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.2rem;
+        padding: 1.4rem;
+      }
+      .project-card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 0.8rem;
+      }
+      .project-card p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .feature-item {
+        padding: 0.85rem;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          background 0.35s ease;
+      }
+      .feature-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(20, 120, 220, 0.13);
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .feature-item strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: #f8fafc;
+      }
+      .feature-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .project-side {
+        display: grid;
+        gap: 0.9rem;
+      }
+      .mini-panel {
+        padding: 1rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .mini-panel:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(16, 185, 129, 0.12);
+      }
+      .mini-panel h4 {
+        margin-bottom: 0.4rem;
+        color: #f8fafc;
+      }
+      .mini-panel p {
+        margin-bottom: 0;
+        font-size: 0.95rem;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 1rem;
+      }
+      .timeline-item {
+        padding: 1.2rem 1.35rem;
+        border-left: 2px solid rgba(59, 130, 246, 0.35);
+        margin-left: 0.75rem;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .timeline-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(59, 130, 246, 0.12);
+      }
+      .timeline-item::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--emerald));
+        display: inline-block;
+        margin-left: -1.78rem;
+        margin-right: 0.75rem;
+      }
+      .timeline-item strong {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .timeline-item span {
+        color: var(--blue);
+        font-size: 0.9rem;
+      }
+      .timeline-item p {
+        color: var(--muted);
+        margin-top: 0.4rem;
+      }
+
+      .contact-card {
+        padding: 1.4rem;
+        text-align: center;
+      }
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+      .contact-links a {
+        padding: 0.75rem 1rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #e2e8f0;
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .contact-links a:hover {
+        transform: translateY(-3px);
+        background: rgba(59, 130, 246, 0.16);
+        border-color: rgba(59, 130, 246, 0.28);
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 1rem 0 2rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: all 0.7s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hero h1,
+      .hero p,
+      .hero-actions,
+      .hero .stats {
+        animation: fadeInUp 1s ease forwards;
+      }
+      .hero h1 {
+        animation-delay: 0.1s;
+      }
+      .hero .typing {
+        animation: fadeInUp 1s ease 0.15s forwards;
+        opacity: 0;
+      }
+      .hero p {
+        animation-delay: 0.2s;
+        opacity: 0;
+      }
+      .hero-actions {
+        animation-delay: 0.28s;
+        opacity: 0;
+      }
+      .hero .stats {
+        animation-delay: 0.4s;
+        opacity: 0;
+      }
+      .hero-visual {
+        animation: floatIn 1s ease 0.2s forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.16);
+        }
+        50% {
+          box-shadow: 0 0 40px 12px rgba(59, 130, 246, 0.06);
+        }
+      }
+      .hero .orb-1,
+      .hero .orb-2 {
+        animation:
+          float 6s ease-in-out infinite,
+          glowPulse 8s ease-in-out infinite;
+      }
+      .hero .orb-2 {
+        animation-delay: 1.5s, 0s;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .about-grid,
+        .project-card {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 3rem;
+        }
+        .hero-visual {
+          min-height: 320px;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav-inner {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+        .navbar {
+          padding: 0.7rem 0;
+        }
+        .nav-links {
+          justify-content: center;
+          width: 100%;
+        }
+        .nav-links a {
+          padding: 0.45rem 0.55rem;
+          font-size: 0.72rem;
+        }
+        .hero .typing {
+          min-height: auto;
+        }
+        .hero .hero-actions {
+          justify-content: flex-start;
+        }
+        .stats,
+        .skills-grid,
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 4rem 0;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="loader-content" role="status" aria-label="Loading portfolio">
+        <div class="loader-mark" aria-hidden="true">BM</div>
+        <div class="loader-name">Badr Manafi</div>
+        <div class="loader-kicker">Full Stack Developer</div>
+        <div class="loader-progress" aria-hidden="true"><span></span></div>
+        <div class="loader-status">Preparing your experience</div>
+      </div>
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand">Badr <span>Manafi</span></a>
+        <nav class="nav-links">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#education" data-i18n="nav.education">Education</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container" id="hero">
+        <div>
+          <div class="eyebrow" data-i18n="hero.eyebrow">
+            ● Senior Full Stack Developer
+          </div>
+          <h1>
+            <span data-i18n="hero.greeting">Hi, I'm</span>
+            <span class="gradient-text">Badr Manafi</span>
+          </h1>
+          <div class="typing" id="typingText">
+            <span data-i18n="hero.build">I build</span>
+            <span id="typedText"></span><span class="cursor">|</span>
+          </div>
+          <p data-i18n="hero.subtitle">
+            I design and develop modern Desktop, Web, and Mobile applications
+            focused on performance, user experience, and innovation.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="#projects"
+              class="btn btn-primary"
+              data-i18n="hero.viewProjects"
+              >View Projects</a
+            >
+            <a
+              href="CV.html"
+              class="btn btn-secondary"
+              data-i18n="hero.downloadCv"
+              >View CV</a
+            >
+          </div>
+          <div class="stats">
+            <div class="stat-card reveal">
+              <span class="stat-number" data-target="8">0</span>
+              <span class="stat-label" data-i18n="hero.stats.years"
+                >+ Years of Building</span
+              >
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-number" data-target="15">0</span>
+              <span class="stat-label" data-i18n="hero.stats.projects"
+                >Real-World Projects</span
+              >
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-number" data-target="100">0</span>
+              <span class="stat-label" data-i18n="hero.stats.quality"
+                >% Focus on Quality</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="hero-card glass-card reveal">
+            <div class="profile-frame">
+              <img
+                src="badr-manafi.jpeg"
+                alt="Portrait of Badr Manafi"
+                class="profile-image"
+              />
+              <span class="profile-badge" data-i18n="hero.badge"
+                >Available for new projects</span
+              >
+            </div>
+            <h3 data-i18n="hero.cardTitle">What I bring</h3>
+            <p data-i18n="hero.cardText">
+              End-to-end product thinking, clean architecture, and reliable
+              performance across every platform.
+            </p>
+            <div class="pill-group">
+              <span class="pill" data-i18n="hero.pills.0">Full Stack</span>
+              <span class="pill" data-i18n="hero.pills.1">UI/UX</span>
+              <span class="pill" data-i18n="hero.pills.2">Databases</span>
+              <span class="pill" data-i18n="hero.pills.3">Deployment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="about">
+        <div class="section-heading reveal">
+          <h2 data-i18n="about.title">About Me</h2>
+          <p data-i18n="about.intro">
+            I am a Full Stack Developer passionate about software development,
+            modern technologies, UI/UX design, and database architecture.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card glass-card reveal">
+            <p data-i18n="about.body1">
+              I enjoy building complete solutions from analysis and design to
+              deployment, turning complex ideas into elegant and scalable
+              digital products. My work blends technical precision with
+              product-minded thinking to deliver polished experiences for users
+              and businesses alike.
+            </p>
+            <p data-i18n="about.body2">
+              Whether it is a desktop application, a responsive web platform, or
+              a mobile experience, I focus on creating reliable systems with
+              strong architecture, intuitive interfaces, and long-term
+              maintainability.
+            </p>
+          </div>
+          <div class="about-card glass-card reveal">
+            <ul class="check-list">
+              <li data-i18n="about.list.0">Architecture-focused development</li>
+              <li data-i18n="about.list.1">Clean and scalable code</li>
+              <li data-i18n="about.list.2">Modern UI/UX design</li>
+              <li data-i18n="about.list.3">Secure, high-performance systems</li>
+              <li data-i18n="about.list.4">From analysis to deployment</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="skills">
+        <div class="section-heading reveal">
+          <h2 data-i18n="skills.title">Skills</h2>
+          <p data-i18n="skills.intro">
+            A balanced mix of development, databases, tools, and product
+            delivery expertise.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card glass-card reveal">
+            <h3 data-i18n="skills.categories.programming">
+              Programming Languages
+            </h3>
+            <ul>
+              <li data-i18n="skills.items.csharp">C#</li>
+              <li data-i18n="skills.items.vb">VB.NET</li>
+              <li data-i18n="skills.items.php">PHP</li>
+              <li data-i18n="skills.items.js">JavaScript</li>
+              <li data-i18n="skills.items.html">HTML5</li>
+              <li data-i18n="skills.items.css">CSS3</li>
+              <li data-i18n="skills.items.sql">SQL</li>
+              <li data-i18n="skills.items.dart">Dart (Basic)</li>
+            </ul>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <h3 data-i18n="skills.categories.frameworks">
+              Frameworks & Technologies
+            </h3>
+            <ul>
+              <li data-i18n="skills.items.dotnet">.NET</li>
+              <li data-i18n="skills.items.ado">ADO.NET</li>
+              <li data-i18n="skills.items.flutter">Flutter (Basic)</li>
+              <li data-i18n="skills.items.guna">Guna UI</li>
+            </ul>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <h3 data-i18n="skills.categories.databases">Databases</h3>
+            <ul>
+              <li data-i18n="skills.items.postgres">PostgreSQL</li>
+              <li data-i18n="skills.items.sqlserver">SQL Server</li>
+              <li data-i18n="skills.items.access">Microsoft Access</li>
+              <li data-i18n="skills.items.mysql">MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <h3 data-i18n="skills.categories.tools">Tools</h3>
+            <ul>
+              <li data-i18n="skills.items.vs">Visual Studio</li>
+              <li data-i18n="skills.items.vscode">VS Code</li>
+              <li data-i18n="skills.items.android">Android Studio</li>
+              <li data-i18n="skills.items.git">Git & GitHub</li>
+              <li data-i18n="skills.items.poweramc">PowerAMC</li>
+              <li data-i18n="skills.items.msproject">MS Project</li>
+              <li data-i18n="skills.items.canva">Canva</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="projects">
+        <div class="section-heading reveal">
+          <h2 data-i18n="projects.title">Featured Project</h2>
+          <p data-i18n="projects.intro">
+            One of the most ambitious systems I built: a smart, multi-platform
+            coaching platform designed for modern performance and engagement.
+          </p>
+        </div>
+        <div class="project-card glass-card reveal">
+          <div>
+            <h3 data-i18n="projects.projectTitle">
+              Liya9ti – Intelligent Sports Coaching Platform
+            </h3>
+            <p data-i18n="projects.projectDesc">
+              Liya9ti is a complete digital fitness ecosystem that connects
+              coaches and clients through a modern web platform. The project
+              combines membership plans, secure registration and login,
+              personalized dashboards, coaching sessions, workout tracking,
+              notifications, Live Cam communication, and online payments. It
+              also provides dark mode and English, French, and Arabic support,
+              making the experience accessible, practical, and ready to grow.
+              Tools used: PHP, PDO, PostgreSQL, HTML5, CSS3, JavaScript, PayPal,
+              PHPMailer, and FPDF.
+            </p>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <strong data-i18n="projects.features.desktop.title"
+                  >Desktop Application</strong
+                >
+                <span data-i18n="projects.features.desktop.desc"
+                  >Robust app experience for structured workflows</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.web.title"
+                  >Web Platform</strong
+                >
+                <span data-i18n="projects.features.web.desc"
+                  >Responsive and connected experience for all users</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.mobile.title"
+                  >Mobile Application</strong
+                >
+                <span data-i18n="projects.features.mobile.desc"
+                  >Accessible coaching anytime, anywhere</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.db.title"
+                  >PostgreSQL Database</strong
+                >
+                <span data-i18n="projects.features.db.desc"
+                  >Reliable data architecture and secure storage</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong>Tools &amp; Technologies</strong>
+                <span
+                  >PHP, PDO, PostgreSQL, Node.js, Express, HTML5, CSS3,
+                  JavaScript, PayPal, Stripe, PHPMailer, FPDF, AI Chatbot
+                  Assistant, Community Module, and Live Cam</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.livecam.title"
+                  >Live Cam</strong
+                >
+                <span data-i18n="projects.features.livecam.desc"
+                  >Interactive coaching and real-time communication</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.paypal.title"
+                  >PayPal Integration</strong
+                >
+                <span data-i18n="projects.features.paypal.desc"
+                  >Secure payments and package purchases</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.dashboard.title"
+                  >Dashboard</strong
+                >
+                <span data-i18n="projects.features.dashboard.desc"
+                  >Progress monitoring and client insights</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.notifications.title"
+                  >Notifications</strong
+                >
+                <span data-i18n="projects.features.notifications.desc"
+                  >Engagement-driven updates and reminders</span
+                >
+              </div>
+              <div class="feature-item">
+                <strong data-i18n="projects.features.programs.title"
+                  >Personalized Programs</strong
+                >
+                <span data-i18n="projects.features.programs.desc"
+                  >Tailored coaching journeys and goal tracking</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="project-side">
+            <div class="mini-panel">
+              <h4 data-i18n="projects.scopeTitle">Platform Scope</h4>
+              <p data-i18n="projects.scopeDesc">
+                Desktop, web, mobile, live communication, payments, dashboards,
+                and personalized journeys.
+              </p>
+            </div>
+            <div class="mini-panel">
+              <h4 data-i18n="projects.impactTitle">Impact</h4>
+              <p data-i18n="projects.impactDesc">
+                Bridged coaching operations with a modern digital experience
+                built around user engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="experience">
+        <div class="section-heading reveal">
+          <h2 data-i18n="experience.title">Experience</h2>
+          <p data-i18n="experience.intro">
+            My major academic project, developed with a professional approach to
+            product delivery and system design.
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item glass-card reveal">
+            <strong data-i18n="experience.items.0.title"
+              >Liya9ti – Intelligent Sports Coaching Platform</strong
+            >
+            <span data-i18n="experience.items.0.period"
+              >Major Academic Project</span
+            >
+            <p data-i18n="experience.items.0.desc">
+              Designed and implemented a comprehensive coaching ecosystem
+              combining desktop, web, and mobile experiences with secure
+              payments, live communication, and data-driven dashboards.
+            </p>
+          </div>
+          <div class="timeline-item glass-card reveal">
+            <strong data-i18n="experience.items.1.title"
+              >Full Stack Development Practice</strong
+            >
+            <span data-i18n="experience.items.1.period"
+              >End-to-End Product Delivery</span
+            >
+            <p data-i18n="experience.items.1.desc">
+              Worked across frontend, backend, database design, and deployment
+              layers to build complete and reliable solutions with modern user
+              experiences.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="education">
+        <div class="section-heading reveal">
+          <h2 data-i18n="education.title">Education</h2>
+          <p data-i18n="education.intro">
+            Academic foundation in digital development and applied software
+            engineering.
+          </p>
+        </div>
+        <div class="about-card glass-card reveal">
+          <p>
+            <strong data-i18n="education.degree"
+              >Specialized Technician in Digital Development (MIAGE)</strong
+            >
+          </p>
+          <p data-i18n="education.detail">
+            Focused on modern software development practices, database concepts,
+            application design, and digital product implementation.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container" id="contact">
+        <div class="contact-card glass-card reveal">
+          <h2 data-i18n="contact.title">Let’s build something exceptional.</h2>
+          <p data-i18n="contact.desc">
+            Available for ambitious projects, collaborative innovation, and
+            high-quality software experiences.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:manafibadr059@gmail.com" data-i18n="contact.email"
+              >Email</a
+            >
+            <a
+              href="https://www.linkedin.com/in/badr-manafi-8ba47b367"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="contact.linkedin"
+              >LinkedIn</a
+            >
+            <a
+              href="https://github.com/badr-codes"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="contact.github"
+              >GitHub</a
+            >
+            <a href="tel:+212602822088" data-i18n="contact.phone">0602822088</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © 2026 Badr Manafi. Crafted with precision and elegance.
+      </div>
+    </footer>
+
+    <script>
+      const translations = {
+        en: {
+          nav: {
+            about: "About",
+            skills: "Skills",
+            projects: "Projects",
+            experience: "Experience",
+            education: "Education",
+            contact: "Contact",
+          },
+          hero: {
+            eyebrow: "● Senior Full Stack Developer",
+            greeting: "Hi, I'm",
+            build: "I build",
+            subtitle:
+              "I design and develop modern Desktop, Web, and Mobile applications focused on performance, user experience, and innovation.",
+            viewProjects: "View Projects",
+            downloadCv: "View CV",
+            badge: "Available for new projects",
+            cardTitle: "What I bring",
+            cardText:
+              "End-to-end product thinking, clean architecture, and reliable performance across every platform.",
+            pills: ["Full Stack", "UI/UX", "Databases", "Deployment"],
+            stats: {
+              years: "+ Years of Building",
+              projects: "Real-World Projects",
+              quality: "% Focus on Quality",
+            },
+            typed: [
+              "Desktop applications.",
+              "Web platforms.",
+              "Mobile experiences.",
+            ],
+          },
+          about: {
+            title: "About Me",
+            intro:
+              "I am a Full Stack Developer passionate about software development, modern technologies, UI/UX design, and database architecture.",
+            body1:
+              "I enjoy building complete solutions from analysis and design to deployment, turning complex ideas into elegant and scalable digital products. My work blends technical precision with product-minded thinking to deliver polished experiences for users and businesses alike.",
+            body2:
+              "Whether it is a desktop application, a responsive web platform, or a mobile experience, I focus on creating reliable systems with strong architecture, intuitive interfaces, and long-term maintainability.",
+            list: [
+              "Architecture-focused development",
+              "Clean and scalable code",
+              "Modern UI/UX design",
+              "Secure, high-performance systems",
+              "From analysis to deployment",
+            ],
+          },
+          skills: {
+            title: "Skills",
+            intro:
+              "A balanced mix of development, databases, tools, and product delivery expertise.",
+            categories: {
+              programming: "Programming Languages",
+              frameworks: "Frameworks & Technologies",
+              databases: "Databases",
+              tools: "Tools",
+            },
+            items: {
+              csharp: "C#",
+              vb: "VB.NET",
+              php: "PHP",
+              js: "JavaScript",
+              html: "HTML5",
+              css: "CSS3",
+              sql: "SQL",
+              dart: "Dart (Basic)",
+              dotnet: ".NET",
+              ado: "ADO.NET",
+              flutter: "Flutter (Basic)",
+              guna: "Guna UI",
+              postgres: "PostgreSQL",
+              sqlserver: "SQL Server",
+              access: "Microsoft Access",
+              mysql: "MySQL",
+              vs: "Visual Studio",
+              vscode: "VS Code",
+              android: "Android Studio",
+              git: "Git & GitHub",
+              poweramc: "PowerAMC",
+              msproject: "MS Project",
+              canva: "Canva",
+            },
+          },
+          projects: {
+            title: "Featured Project",
+            intro:
+              "One of the most ambitious systems I built: a smart, multi-platform coaching platform designed for modern performance and engagement.",
+            projectTitle: "Liya9ti – Intelligent Sports Coaching Platform",
+            projectDesc:
+              "Liya9ti is a smart multi-platform coaching platform designed to connect coaches and clients. Users can register, choose coaching packages, schedule online or in-person sessions, communicate with coaches through Live Cam, receive notifications, follow personalized workout programs, monitor their progress, and securely pay using PayPal or bank cards.",
+            features: {
+              desktop: {
+                title: "Desktop Application",
+                desc: "Robust app experience for structured workflows",
+              },
+              web: {
+                title: "Web Platform",
+                desc: "Responsive and connected experience for all users",
+              },
+              mobile: {
+                title: "Mobile Application",
+                desc: "Accessible coaching anytime, anywhere",
+              },
+              db: {
+                title: "PostgreSQL Database",
+                desc: "Reliable data architecture and secure storage",
+              },
+              livecam: {
+                title: "Live Cam",
+                desc: "Interactive coaching and real-time communication",
+              },
+              paypal: {
+                title: "PayPal Integration",
+                desc: "Secure payments and package purchases",
+              },
+              dashboard: {
+                title: "Dashboard",
+                desc: "Progress monitoring and client insights",
+              },
+              notifications: {
+                title: "Notifications",
+                desc: "Engagement-driven updates and reminders",
+              },
+              programs: {
+                title: "Personalized Programs",
+                desc: "Tailored coaching journeys and goal tracking",
+              },
+            },
+            scopeTitle: "Platform Scope",
+            scopeDesc:
+              "Desktop, web, mobile, live communication, payments, dashboards, and personalized journeys.",
+            impactTitle: "Impact",
+            impactDesc:
+              "Bridged coaching operations with a modern digital experience built around user engagement.",
+          },
+          experience: {
+            title: "Experience",
+            intro:
+              "My major academic project, developed with a professional approach to product delivery and system design.",
+            items: [
+              {
+                title: "Liya9ti – Intelligent Sports Coaching Platform",
+                period: "Major Academic Project",
+                desc: "Designed and implemented a comprehensive coaching ecosystem combining desktop, web, and mobile experiences with secure payments, live communication, and data-driven dashboards.",
+              },
+              {
+                title: "Full Stack Development Practice",
+                period: "End-to-End Product Delivery",
+                desc: "Worked across frontend, backend, database design, and deployment layers to build complete and reliable solutions with modern user experiences.",
+              },
+            ],
+          },
+          education: {
+            title: "Education",
+            intro:
+              "Academic foundation in digital development and applied software engineering.",
+            degree: "Specialized Technician in Digital Development (MIAGE)",
+            detail:
+              "Focused on modern software development practices, database concepts, application design, and digital product implementation.",
+          },
+          contact: {
+            title: "Let’s build something exceptional.",
+            desc: "Available for ambitious projects, collaborative innovation, and high-quality software experiences.",
+            email: "Email",
+            linkedin: "LinkedIn",
+            github: "GitHub",
+            phone: "Phone",
+          },
+        },
+        fr: {
+          nav: {
+            about: "À propos",
+            skills: "Compétences",
+            projects: "Projets",
+            experience: "Expérience",
+            education: "Éducation",
+            contact: "Contact",
+          },
+          hero: {
+            eyebrow: "● Développeur Full Stack senior",
+            greeting: "Salut, je suis",
+            build: "Je conçois",
+            subtitle:
+              "Je conçois et développe des applications Desktop, Web et Mobile modernes centrées sur la performance, l’expérience utilisateur et l’innovation.",
+            viewProjects: "Voir les projets",
+            downloadCv: "Voir le CV",
+            badge: "Disponible pour de nouveaux projets",
+            cardTitle: "Ce que j’apporte",
+            cardText:
+              "Une pensée produit de bout en bout, une architecture propre et une performance fiable sur toutes les plateformes.",
+            pills: ["Full Stack", "UI/UX", "Bases de données", "Déploiement"],
+            stats: {
+              years: "+ années de création",
+              projects: "Projets concrets",
+              quality: "% d’attention portée à la qualité",
+            },
+            typed: [
+              "Applications de bureau.",
+              "Plateformes web.",
+              "Expériences mobiles.",
+            ],
+          },
+          about: {
+            title: "À propos de moi",
+            intro:
+              "Je suis un développeur Full Stack passionné par le développement logiciel, les technologies modernes, l’UI/UX et l’architecture des bases de données.",
+            body1:
+              "J’aime construire des solutions complètes, de l’analyse et de la conception jusqu’au déploiement, en transformant des idées complexes en produits numériques élégants et évolutifs.",
+            body2:
+              "Qu’il s’agisse d’une application desktop, d’une plateforme web responsive ou d’une expérience mobile, je crée des systèmes fiables avec une forte architecture, des interfaces intuitives et une maintenabilité sur le long terme.",
+            list: [
+              "Développement orienté architecture",
+              "Code propre et évolutif",
+              "Design UI/UX moderne",
+              "Systèmes sécurisés et performants",
+              "De l’analyse au déploiement",
+            ],
+          },
+          skills: {
+            title: "Compétences",
+            intro:
+              "Un mélange équilibré de développement, de bases de données, d’outils et d’expertise de livraison produit.",
+            categories: {
+              programming: "Langages de programmation",
+              frameworks: "Frameworks & technologies",
+              databases: "Bases de données",
+              tools: "Outils",
+            },
+            items: {
+              csharp: "C#",
+              vb: "VB.NET",
+              php: "PHP",
+              js: "JavaScript",
+              html: "HTML5",
+              css: "CSS3",
+              sql: "SQL",
+              dart: "Dart (Débutant)",
+              dotnet: ".NET",
+              ado: "ADO.NET",
+              flutter: "Flutter (Débutant)",
+              guna: "Guna UI",
+              postgres: "PostgreSQL",
+              sqlserver: "SQL Server",
+              access: "Microsoft Access",
+              mysql: "MySQL",
+              vs: "Visual Studio",
+              vscode: "VS Code",
+              android: "Android Studio",
+              git: "Git & GitHub",
+              poweramc: "PowerAMC",
+              msproject: "MS Project",
+              canva: "Canva",
+            },
+          },
+          projects: {
+            title: "Projet phare",
+            intro:
+              "L’un des systèmes les plus ambitieux que j’ai construits : une plateforme de coaching intelligente et multi‑plateforme pensée pour des performances et un engagement modernes.",
+            projectTitle:
+              "Liya9ti – Plateforme intelligente de coaching sportif",
+            projectDesc:
+              "Liya9ti est une plateforme de coaching intelligente multi‑plateforme conçue pour connecter coachs et clients. Les utilisateurs peuvent s’inscrire, choisir des packs, programmer des séances en ligne ou en présentiel, communiquer via Live Cam, recevoir des notifications, suivre des programmes personnalisés, suivre leurs progrès et payer en toute sécurité via PayPal ou carte bancaire.",
+            features: {
+              desktop: {
+                title: "Application desktop",
+                desc: "Expérience robuste pour des workflows structurés",
+              },
+              web: {
+                title: "Plateforme web",
+                desc: "Expérience responsive et connectée pour tous",
+              },
+              mobile: {
+                title: "Application mobile",
+                desc: "Un coaching accessible à tout moment",
+              },
+              db: {
+                title: "Base de données PostgreSQL",
+                desc: "Architecture fiable et stockage sécurisé",
+              },
+              livecam: {
+                title: "Live Cam",
+                desc: "Coaching interactif et communication en temps réel",
+              },
+              paypal: {
+                title: "Intégration PayPal",
+                desc: "Paiements sécurisés et achats de packs",
+              },
+              dashboard: {
+                title: "Tableau de bord",
+                desc: "Suivi des progrès et insights clients",
+              },
+              notifications: {
+                title: "Notifications",
+                desc: "Mises à jour et rappels engageants",
+              },
+              programs: {
+                title: "Programmes personnalisés",
+                desc: "Parcours de coaching adaptés et suivi d’objectifs",
+              },
+            },
+            scopeTitle: "Portée de la plateforme",
+            scopeDesc:
+              "Desktop, web, mobile, communication en direct, paiements, tableaux de bord et parcours personnalisés.",
+            impactTitle: "Impact",
+            impactDesc:
+              "Elle a permis de relier les opérations de coaching à une expérience digitale moderne centrée sur l’engagement utilisateur.",
+          },
+          experience: {
+            title: "Expérience",
+            intro:
+              "Mon principal projet académique, développé avec une approche professionnelle de livraison de produits et de conception système.",
+            items: [
+              {
+                title: "Liya9ti – Plateforme intelligente de coaching sportif",
+                period: "Projet académique principal",
+                desc: "Conception et mise en œuvre d’un écosystème de coaching complet combinant expériences desktop, web et mobile avec paiements sécurisés, communication live et tableaux de bord orientés données.",
+              },
+              {
+                title: "Pratique du développement Full Stack",
+                period: "Livraison de produit de bout en bout",
+                desc: "Travail sur les couches frontend, backend, conception de bases de données et déploiement pour construire des solutions complètes et fiables avec des expériences utilisateur modernes.",
+              },
+            ],
+          },
+          education: {
+            title: "Formation",
+            intro:
+              "Base académique en développement numérique et ingénierie logicielle appliquée.",
+            degree: "Technicien spécialisé en développement numérique (MIAGE)",
+            detail:
+              "Axé sur les pratiques modernes de développement logiciel, les concepts de bases de données, la conception d’applications et la mise en œuvre de produits numériques.",
+          },
+          contact: {
+            title: "Construisons quelque chose d’exceptionnel.",
+            desc: "Disponible pour des projets ambitieux, une innovation collaborative et des expériences logicielles de haute qualité.",
+            email: "Email",
+            linkedin: "LinkedIn",
+            github: "GitHub",
+            phone: "Téléphone",
+          },
+        },
+        ar: {
+          nav: {
+            about: "من أنا",
+            skills: "المهارات",
+            projects: "المشاريع",
+            experience: "الخبرة",
+            education: "التعليم",
+            contact: "التواصل",
+          },
+          hero: {
+            eyebrow: "● مطور Full Stack senior",
+            greeting: "مرحبًا، أنا",
+            build: "أبني",
+            subtitle:
+              "أصمم وأطور تطبيقات سطح مكتب وويب وموبايل حديثة تركز على الأداء وتجربة المستخدم والابتكار.",
+            viewProjects: "مشاهدة المشاريع",
+            downloadCv: "عرض السيرة الذاتية",
+            badge: "متاح لمشاريع جديدة",
+            cardTitle: "ما أقدمه",
+            cardText:
+              "تفكير شامل في المنتج، بنية نظيفة وأداء موثوقًا عبر جميع المنصات.",
+            pills: ["Full Stack", "UI/UX", "قواعد بيانات", "نشر"],
+            stats: {
+              years: "+ سنوات من البناء",
+              projects: "مشاريع واقعية",
+              quality: "٪ تركيز على الجودة",
+            },
+            typed: ["تطبيقات سطح مكتب.", "منصات ويب.", "تجارب موبايل."],
+          },
+          about: {
+            title: "من أنا",
+            intro:
+              "أنا مطور Full Stack شغوف بتطوير البرمجيات والتقنيات الحديثة وتصميم الواجهة وتجربة المستخدم وهندسة قواعد البيانات.",
+            body1:
+              "أحب بناء حلول كاملة من التحليل والتصميم إلى النشر، وتحويل الأفكار المعقدة إلى منتجات رقمية أنيقة وقابلة للتوسع.",
+            body2:
+              "سواء كانت تطبيقًا سطح مكتب أو منصة ويب متجاوبة أو تجربة موبايل، أركز على بناء أنظمة موثوقة ذات بنية قوية وواجهات بديهية وسهلة الصيانة على المدى الطويل.",
+            list: [
+              "تطوير موجه للهيكل المعماري",
+              "كود نظيف وقابل للتوسع",
+              "تصميم UI/UX حديث",
+              "أنظمة آمنة وعالية الأداء",
+              "من التحليل إلى النشر",
+            ],
+          },
+          skills: {
+            title: "المهارات",
+            intro:
+              "مزيج متوازن من التطوير وقواعد البيانات والأدوات وخبرة تسليم المنتجات.",
+            categories: {
+              programming: "لغات البرمجة",
+              frameworks: "الأطر والتقنيات",
+              databases: "قواعد البيانات",
+              tools: "الأدوات",
+            },
+            items: {
+              csharp: "C#",
+              vb: "VB.NET",
+              php: "PHP",
+              js: "JavaScript",
+              html: "HTML5",
+              css: "CSS3",
+              sql: "SQL",
+              dart: "Dart (أساسي)",
+              dotnet: ".NET",
+              ado: "ADO.NET",
+              flutter: "Flutter (أساسي)",
+              guna: "Guna UI",
+              postgres: "PostgreSQL",
+              sqlserver: "SQL Server",
+              access: "Microsoft Access",
+              mysql: "MySQL",
+              vs: "Visual Studio",
+              vscode: "VS Code",
+              android: "Android Studio",
+              git: "Git & GitHub",
+              poweramc: "PowerAMC",
+              msproject: "MS Project",
+              canva: "Canva",
+            },
+          },
+          projects: {
+            title: "المشروع المميز",
+            intro:
+              "من among the most ambitious systems I built: نظام ذكي متعدد المنصات مصمم للأداء والالتزام الحديثين.",
+            projectTitle: "Liya9ti – منصة ذكية للتدريب الرياضي",
+            projectDesc:
+              "Liya9ti هو نظام ذكي متعدد المنصات مصمم لربط المدربين والعملاء. يمكن للمستخدمين التسجيل واختيار الباقات ومتابعة الجلسات عبر الإنترنت أو شخصيًا والتواصل مع المدربين عبر Live Cam وتلقي الإشعارات ومتابعة برامج تدريب مخصصة ومراقبة التقدم والدفع بأمان باستخدام PayPal أو البطاقات البنكية.",
+            features: {
+              desktop: {
+                title: "تطبيق سطح مكتب",
+                desc: "تجربة قوية لعمليات العمل المنظمة",
+              },
+              web: {
+                title: "منصة ويب",
+                desc: "تجربة متجاوبة ومتصلة لجميع المستخدمين",
+              },
+              mobile: {
+                title: "تطبيق موبايل",
+                desc: "تدريب متاح في أي وقت وأي مكان",
+              },
+              db: {
+                title: "قاعدة بيانات PostgreSQL",
+                desc: "بنية موثوقة وتخزين آمن",
+              },
+              livecam: { title: "Live Cam", desc: "تدريب تفاعلي واتصال مباشر" },
+              paypal: {
+                title: "تكامل PayPal",
+                desc: "مدفوعات آمنة وشراء الباقات",
+              },
+              dashboard: {
+                title: "لوحة تحكم",
+                desc: "مراقبة التقدم ورؤى العملاء",
+              },
+              notifications: {
+                title: "الإشعارات",
+                desc: "تحديثات وتذكيرات تفاعلية",
+              },
+              programs: {
+                title: "برامج مخصصة",
+                desc: "مسارات تدريبية مصممة ومتابعة الأهداف",
+              },
+            },
+            scopeTitle: "نطاق المنصة",
+            scopeDesc:
+              "سطح مكتب، ويب، موبايل، اتصال مباشر، مدفوعات، لوحات تحكم، ومسارات مخصصة.",
+            impactTitle: "الأثر",
+            impactDesc:
+              "ربط عمليات التدريب بتجربة رقمية حديثة ترتكز على تفاعل المستخدم.",
+          },
+          experience: {
+            title: "الخبرة",
+            intro:
+              "المشروع الأكاديمي الرئيسي الخاص بي، تم تطويره بطريقة احترافية لتسليم المنتج وتصميم المنظومة.",
+            items: [
+              {
+                title: "Liya9ti – منصة ذكية للتدريب الرياضي",
+                period: "المشروع الأكاديمي الرئيسي",
+                desc: "تصميم وتنفيذ نظام تدريب شامل يجمع بين تجارب سطح مكتب وويب وموبايل مع مدفوعات آمنة واتصال مباشر ولوحات تحكم تعتمد على البيانات.",
+              },
+              {
+                title: "ممارسة التطوير Full Stack",
+                period: "تسليم المنتج من البداية إلى النهاية",
+                desc: "العمل عبر طبقات الواجهة الأمامية والخلفية وتصميم قواعد البيانات والنشر لبناء حلول كاملة وموثوقة مع تجارب مستخدم حديثة.",
+              },
+            ],
+          },
+          education: {
+            title: "التعليم",
+            intro: "أساس أكاديمي في التطوير الرقمي وهندسة البرمجيات التطبيقية.",
+            degree: "تقني متخصص في التطوير الرقمي (MIAGE)",
+            detail:
+              "تركز على ممارسات التطوير الحديث للبرامج ومفاهيم قواعد البيانات وتصميم التطبيقات وتنفيذ المنتجات الرقمية.",
+          },
+          contact: {
+            title: "لنُنشئ شيئًا استثنائيًا.",
+            desc: "متاح لمشاريع طموحة والابتكار التعاوني وتجارب برمجية عالية الجودة.",
+            email: "البريد الإلكتروني",
+            linkedin: "LinkedIn",
+            github: "GitHub",
+            phone: "الهاتف",
+          },
+        },
+      };
+
+      function getNestedValue(obj, path) {
+        return path.split(".").reduce((acc, key) => acc && acc[key], obj);
+      }
+
+      function applyTranslations(lang) {
+        const data = translations[lang];
+        document.documentElement.lang = lang;
+        document.body.dir = lang === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const value = getNestedValue(data, element.getAttribute("data-i18n"));
+          if (value) {
+            element.textContent = value;
+          }
+        });
+
+        const pills = document.querySelectorAll(".pill");
+        pills.forEach((pill, index) => {
+          if (data.hero.pills[index]) {
+            pill.textContent = data.hero.pills[index];
+          }
+        });
+
+        const typedText = document.getElementById("typedText");
+        const typingText = document.getElementById("typingText");
+        if (typedText && typingText) {
+          typedText.textContent = "";
+          currentLang = lang;
+          resetTyping();
+        }
+
+        document.querySelectorAll(".lang-btn").forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.getAttribute("data-lang") === lang,
+          );
+        });
+      }
+
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        setTimeout(() => loader.classList.add("hidden"), 1800);
+      });
+
+      let currentLang = "en";
+      let stringIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      let typingTimer = null;
+
+      function resetTyping() {
+        clearTimeout(typingTimer);
+        stringIndex = 0;
+        charIndex = 0;
+        deleting = false;
+        typeLoop();
+      }
+
+      function typeLoop() {
+        const typedText = document.getElementById("typedText");
+        if (!typedText) return;
+        const strings = translations[currentLang].hero.typed;
+        const current = strings[stringIndex];
+        if (!deleting) {
+          typedText.textContent = current.slice(0, ++charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            typingTimer = setTimeout(typeLoop, 1300);
+            return;
+          }
+        } else {
+          typedText.textContent = current.slice(0, --charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            stringIndex = (stringIndex + 1) % strings.length;
+          }
+        }
+        typingTimer = setTimeout(typeLoop, deleting ? 60 : 100);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.addEventListener("click", () =>
+          applyTranslations(button.getAttribute("data-lang")),
+        );
+      });
+
+      applyTranslations("en");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((item) => observer.observe(item));
+
+      const counters = document.querySelectorAll("[data-target]");
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.getAttribute("data-target"));
+            let current = 0;
+            const increment = target > 100 ? 2 : 1;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                el.textContent = target + (target === 100 ? "%" : "+");
+                clearInterval(timer);
+              } else {
+                el.textContent = current + (target === 100 ? "%" : "+");
+              }
+            }, 20);
+            counterObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.6 },
+      );
+
+      counters.forEach((counter) => counterObserver.observe(counter));
+    </script>
+  </body>
+</html>
